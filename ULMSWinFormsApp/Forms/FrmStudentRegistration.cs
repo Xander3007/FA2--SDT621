@@ -16,26 +16,38 @@ namespace ULMSWinFormsApp.Forms
             InitializeComponent();
         }
 
-
         private void btnSaveStudent_Click(object sender, EventArgs e)
         {
-            // Intentional weak validation for testing purposes
-            Student student = new Student
+            try
             {
-                StudentId = txtStudentId.Text,
-                FullName = txtFullName.Text,
-                Email = txtEmail.Text,
-                Age = int.Parse(txtAge.Text),
-                Programme = cmbProgramme.Text
-            };
+               
+                if (string.IsNullOrWhiteSpace(txtStudentId.Text) || string.IsNullOrWhiteSpace(txtFullName.Text))
+                {
+                    MessageBox.Show("Student ID and Full Name cannot be empty.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
 
-            txtStudentOutput.Text =
-                "Student saved successfully!" + Environment.NewLine +
-                "Student ID: " + student.StudentId + Environment.NewLine +
-                "Full Name: " + student.FullName + Environment.NewLine +
-                "Email: " + student.Email + Environment.NewLine +
-                "Age: " + student.Age + Environment.NewLine +
-                "Programme: " + student.Programme;
+                Student student = new Student
+                {
+                    StudentId = txtStudentId.Text,
+                    FullName = txtFullName.Text,
+                    Email = txtEmail.Text,
+                    Age = int.Parse(txtAge.Text), 
+                    Programme = cmbProgramme.Text
+                };
+
+                txtStudentOutput.Text =
+                    "Student saved successfully!" + Environment.NewLine +
+                    "Student ID: " + student.StudentId + Environment.NewLine +
+                    "Full Name: " + student.FullName + Environment.NewLine +
+                    "Email: " + student.Email + Environment.NewLine +
+                    "Age: " + student.Age + Environment.NewLine +
+                    "Programme: " + student.Programme;
+            }
+            catch (Exception)
+            {
+                MessageBox.Show("Please ensure the Age is a valid number.", "Input Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void btnClearStudent_Click(object sender, EventArgs e)
@@ -46,14 +58,12 @@ namespace ULMSWinFormsApp.Forms
             txtAge.Clear();
             cmbProgramme.SelectedIndex = -1;
             txtStudentOutput.Clear();
-            txtStudentId.Focus();
+            txtStudentId.Focus(); 
         }
 
-        //Add Back button to return to dashboard
         private void btnBackToDashboard_Click(object sender, EventArgs e)
         {
             this.Close();
         }
-
     }
 }
